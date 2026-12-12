@@ -1,1 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Business Requirements Document - New Product & Item Creation in Batches for GrabMart">
+  <title>BRD – New Product & Item Creation in Batches for GrabMart</title>
+  <style>
+    :root{--navy:#17324d;--blue:#1769aa;--teal:#087e8b;--ink:#243447;--muted:#64748b;--line:#dbe3ec;--bg:#f4f7fb;--pale:#eaf3fb;--green:#e9f7ef;--amber:#fff5df;--red:#fff0ef}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Arial,Helvetica,sans-serif}
+    .page{max-width:1180px;margin:32px auto;padding:0 22px 56px}.hero{background:linear-gradient(135deg,#17324d,#1769aa);color:#fff;padding:42px 46px;border-radius:16px;box-shadow:0 12px 32px #17324d22}
+    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:700}.hero h1{font-size:32px;line-height:1.2;margin:12px 0}.hero p{max-width:850px;color:#e6f1fb;margin:12px 0 0}.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff66;border-radius:30px;padding:5px 12px;font-size:12px}
+    .layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:24px;margin-top:24px}.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;height:max-content;position:sticky;top:18px}.toc h2{font-size:14px;margin:0 0 10px;color:var(--navy)}.toc a{display:block;color:#40556c;text-decoration:none;font-size:13px;padding:6px 7px;border-radius:6px}.toc a:hover{background:var(--pale);color:var(--blue)}
+    main{min-width:0}.section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 32px;margin-bottom:20px;box-shadow:0 3px 12px #17324d08}.section h2{font-size:23px;color:var(--navy);margin:0 0 18px;padding-bottom:11px;border-bottom:2px solid var(--pale)}.section h3{font-size:17px;color:#20577f;margin:24px 0 10px}.section h4{font-size:15px;color:var(--navy);margin:18px 0 8px}.lead{font-size:16px;color:#40556c}.callout{padding:14px 17px;border-left:4px solid var(--blue);background:var(--pale);border-radius:7px;margin:15px 0}.callout.warn{border-color:#d28a16;background:var(--amber)}.callout.good{border-color:#26945b;background:var(--green)}.callout.danger{border-color:#c84b45;background:var(--red)}
+    table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:13.5px}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:#edf3f8;color:#23445f;font-weight:700}tbody tr:nth-child(even){background:#fafcfe}code{font-family:Consolas,monospace;background:#f0f4f8;padding:2px 5px;border-radius:4px;color:#9b3d32}.diagram{background:#fbfdff;border:1px solid var(--line);border-radius:9px;padding:16px;overflow-x:auto;margin:14px 0}.mermaid{min-width:650px;text-align:center}.small{font-size:12px;color:var(--muted)}ul,ol{padding-left:23px}li{margin:5px 0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:1px solid var(--line);border-radius:9px;padding:15px;background:#fff}.card h4{margin:0 0 8px}.tag{display:inline-block;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700;background:#eaf3fb;color:#1769aa}.tag.green{background:#e8f6ed;color:#237348}.tag.amber{background:#fff2d8;color:#95600b}.tag.red{background:#ffebea;color:#a13d38}.footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.toc{position:static}.hero{padding:30px 24px}.hero h1{font-size:26px}.section{padding:22px 18px}.two-col{grid-template-columns:1fr}}
+    @media print{body{background:#fff}.page{max-width:none;margin:0;padding:0}.hero{border-radius:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.layout{display:block}.toc{display:none}.section{box-shadow:none;break-inside:avoid;border:0;border-bottom:1px solid #ccc;border-radius:0;padding:20px 0}.diagram{break-inside:avoid}.footer{display:none}a{color:inherit;text-decoration:none}}
+  </style>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({startOnLoad:true,theme:'default',securityLevel:'loose',flowchart:{htmlLabels:true,curve:'linear'}});
+  </script>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="eyebrow">Business Requirements Document · BRD</div>
+    <h1>New Product &amp; Item Creation in Batches for GrabMart</h1>
+    <p>Tài liệu phân tích nghiệp vụ và đề xuất solution cho quy trình tạo mới/cập nhật Product Information và Product Image độc lập thông qua PRICE SYSTEM middleware, liên kết dữ liệu bằng SKU.</p>
+    <div class="pills"><span class="pill">Platform: GrabMart</span><span class="pill">Middleware: PRICE SYSTEM</span><span class="pill">Source: Media System</span><span class="pill">Process: Independent Batch Upload</span></div>
+  </header>
+  <div class="layout">
+    <nav class="toc" aria-label="Mục lục">
+      <h2>TABLE OF CONTENTS</h2>
+      <a href="#s1">1. Business Process &amp; BPMN</a><a href="#s2">2. System Architecture</a><a href="#s3">3. Business Requirement Document</a><a href="#s4">4. Business Rules &amp; Acceptance Criteria</a><a href="#s5">5. System Status &amp; Monitoring</a><a href="#s6">6. Non-Functional Requirements</a><a href="#s7">7. Risk &amp; Open Questions</a><a href="#s8">8. Final Solution &amp; Roadmap</a>
+    </nav>
+    <main>
+      <section class="section" id="s1">
+        <h2>1. Business Process &amp; BPMN</h2>
+        <p class="lead">Nguyên tắc nghiệp vụ đã xác nhận: Product Information và Product Image Information được upload riêng biệt, độc lập về thời điểm. SKU là khóa liên kết hai luồng dữ liệu.</p>
+        <div class="callout good"><strong>Business principle:</strong> PRICE SYSTEM tiếp nhận và xử lý hai loại batch riêng biệt. Việc liên kết Product và Image được thực hiện ở tầng dữ liệu thông qua SKU, không phụ thuộc hai file có cùng Batch ID hay được upload cùng thời điểm.</div>
+        <h3>1.1. Quy trình nghiệp vụ tổng thể</h3>
+        <div class="two-col">
+          <div class="card"><h4>Process A – Product Information Upload <span class="tag">Independent Process 01</span></h4><ol><li>Product Content chuẩn bị Product Template.</li><li>Upload Product Information vào PRICE SYSTEM.</li><li>PRICE SYSTEM validate dữ liệu sản phẩm.</li><li>Hệ thống xử lý Create / Update Product.</li><li>PRICE SYSTEM đồng bộ Product Data đến GrabMart.</li><li>Trả kết quả thành công hoặc lỗi.</li></ol></div>
+          <div class="card"><h4>Process B – Product Image Upload <span class="tag green">Independent Process 02</span></h4><ol><li>Product Content lấy hình ảnh/A3P URL từ Media System.</li><li>Chuẩn bị Image Template theo SKU.</li><li>Upload Image Information vào PRICE SYSTEM.</li><li>PRICE SYSTEM validate SKU và Image URL.</li><li>Liên kết hình ảnh với Product bằng SKU.</li><li>Đồng bộ hình ảnh đến GrabMart.</li><li>Trả kết quả thành công hoặc lỗi.</li></ol></div>
+        </div>
+        <h3>1.2. BPMN-style Swimlane Diagram</h3>
+        <p class="small">Các lane: Product Content, Media System, PRICE SYSTEM và GrabMart. Diagram mô tả hai luồng upload độc lập và điểm liên kết SKU trong PRICE SYSTEM.</p>
+        <div class="diagram"><pre class="mermaid">flowchart TB
+  subgraph PC["LANE 1 - PRODUCT CONTENT"]
+    A1([Start Product Upload]) --> A2[Prepare Product Template] --> A3[Upload Product File]
+    A4[Review Product Error Report] --> A5([End Product Upload])
+    B1([Start Image Upload]) --> B2[Prepare Image Template] --> B3[Upload Image File]
+    B4[Review Image Error Report] --> B5([End Image Upload])
+  end
+  subgraph MS["LANE 2 - MEDIA SYSTEM"]
+    M1[Retrieve Product Images] --> M2[Provide A3P URLs]
+  end
+  subgraph PS["LANE 3 - PRICE SYSTEM"]
+    P1[Receive Product File] --> P2[Validate Product Data] --> P3{Product Data Valid?}
+    P3 -->|No| P9[Generate Product Error Report]
+    P3 -->|Yes| P4[Create or Update Product] --> P5[Store Product by SKU] --> P6[Product Sync Queue]
+    I1[Receive Image File] --> I2[Validate SKU and A3P URLs] --> I3{Image Data Valid?}
+    I3 -->|No| I9[Generate Image Error Report]
+    I3 -->|Yes| I4[Find Product by SKU] --> I5{Product Exists?}
+    I5 -->|No, if pending is supported| I6[Store Pending Image Mapping] --> I9
+    I5 -->|Yes| I7[Associate Image with Product] --> I8[Image Sync Queue]
+    P9 --> A4
+    I9 --> B4
+  end
+  subgraph GM["LANE 4 - GRABMART"]
+    G1[Receive Product Data]
+    G2[Receive Image Data]
+    G3[Return Integration Result]
+  end
+  A3 --> P1
+  P6 --> G1 --> G3
+  M2 --> B2
+  B3 --> I1
+  I8 --> G2 --> G3
+  P5 -. "SKU matching" .-> I4</pre></div>
+        <div class="callout warn"><strong>Decision cần xác nhận:</strong> Nếu Image được upload trước Product, PRICE SYSTEM có được phép lưu Pending Image để mapping sau hay phải trả lỗi SKU chưa tồn tại? Diagram thể hiện phương án pending như một nhánh có điều kiện, không khẳng định đây đã là behavior hiện tại.</div>
+        <h3>1.3. Các tình huống nghiệp vụ</h3>
+        <table><thead><tr><th>Scenario</th><th>Product Upload</th><th>Image Upload</th><th>Kết quả mong muốn</th></tr></thead><tbody>
+          <tr><td>1</td><td>Trước</td><td>Sau</td><td>Product được tạo trước; Image bổ sung sau và mapping bằng SKU.</td></tr>
+          <tr><td>2</td><td>Sau</td><td>Trước</td><td>Image được lưu chờ mapping hoặc báo lỗi, tùy business rule.</td></tr>
+          <tr><td>3</td><td>Có</td><td>Có</td><td>Hai luồng xử lý độc lập; mapping theo SKU.</td></tr>
+          <tr><td>4</td><td>Có</td><td>Không</td><td>Product vẫn có thể được tạo; trạng thái hình ảnh được theo dõi riêng.</td></tr>
+          <tr><td>5</td><td>Không</td><td>Có</td><td>Image chờ mapping hoặc bị từ chối theo rule.</td></tr>
+          <tr><td>6</td><td>Update</td><td>Update</td><td>Cập nhật riêng Product hoặc Image, không ghi đè nhầm dữ liệu loại còn lại.</td></tr>
+        </tbody></table>
+        <div class="callout"><strong>Batch management:</strong> Không bắt buộc Product Batch và Image Batch dùng chung Batch ID. Mỗi lần upload có Batch ID riêng; SKU mapping layer quản lý mối quan hệ giữa các batch.</div>
+      </section>
 
+      <section class="section" id="s2">
+        <h2>2. System Architecture</h2>
+        <h3>2.1. High-level System Architecture</h3>
+        <div class="diagram"><pre class="mermaid">flowchart LR
+  subgraph USER["USER LAYER"]
+    U[Product Content]
+  end
+  subgraph SOURCE["SOURCE SYSTEMS"]
+    F1[Product Excel Template]
+    F2[Image Excel Template]
+    MS[Media System]
+    A3P[A3P Image URLs]
+  end
+  subgraph MIDDLEWARE["PRICE SYSTEM - MIDDLEWARE"]
+    UP[Upload Management]
+    PV[Product Validation]
+    IV[Image Validation]
+    PD[Product Data Service]
+    ID[Image Data Service]
+    MAP[SKU Mapping Service]
+    DB[(Product and Image Database)]
+    QUEUE[Integration Queue]
+    LOG[Batch and Error Logs]
+  end
+  subgraph TARGET["TARGET SYSTEM"]
+    API[GrabMart Integration]
+    GM[GrabMart]
+  end
+  U --> F1 --> UP
+  U --> MS --> A3P --> F2 --> UP
+  UP --> PV --> PD
+  UP --> IV --> ID
+  PD --> DB
+  ID --> MAP
+  DB --> MAP
+  MAP --> DB
+  PD --> QUEUE
+  MAP --> QUEUE
+  QUEUE --> API --> GM
+  API --> LOG
+  UP --> LOG
+  PV --> LOG
+  IV --> LOG</pre></div>
+        <h3>2.2. Vai trò của từng system component</h3>
+        <table><thead><tr><th>Component</th><th>Trách nhiệm</th></tr></thead><tbody>
+          <tr><td>Product Content</td><td>Chuẩn bị và upload Excel cho hai luồng.</td></tr><tr><td>Media System</td><td>Quản lý/cung cấp hình ảnh và A3P URL.</td></tr><tr><td>Upload Management</td><td>Tiếp nhận file, nhận diện loại template, quản lý batch và metadata upload.</td></tr><tr><td>Product Validation</td><td>Kiểm tra cấu trúc và dữ liệu Product.</td></tr><tr><td>Image Validation</td><td>Kiểm tra SKU, URL và dữ liệu Image.</td></tr><tr><td>Product Data Service</td><td>Tạo/cập nhật Product Data.</td></tr><tr><td>Image Data Service</td><td>Quản lý danh sách URL hình ảnh theo SKU.</td></tr><tr><td>SKU Mapping Service</td><td>Liên kết Product và Image theo SKU; xử lý unmatched/pending mapping.</td></tr><tr><td>Database</td><td>Lưu Product, Image, quan hệ mapping, batch và trạng thái xử lý.</td></tr><tr><td>Integration Queue</td><td>Quản lý yêu cầu đồng bộ Product/Image sang GrabMart.</td></tr><tr><td>GrabMart Integration</td><td>Giao tiếp với hệ thống đích và nhận response.</td></tr><tr><td>Batch &amp; Error Logs</td><td>Lưu lịch sử upload, kết quả và lỗi xử lý.</td></tr>
+        </tbody></table>
+        <p class="small">Đây là logical architecture đề xuất; chưa xác nhận PRICE SYSTEM hiện tại đã có đầy đủ service, database hoặc queue nêu trên.</p>
+        <h3>2.3. Data Architecture – Thiết kế dữ liệu</h3>
+        <p>Đề xuất PRICE SYSTEM quản lý tối thiểu năm nhóm dữ liệu thay vì chỉ lưu hai file Excel:</p>
+        <div class="diagram"><pre class="mermaid">erDiagram
+  PRODUCT ||--o{ PRODUCT_IMAGE : has
+  PRODUCT ||--o{ PRODUCT_STORE : available_at
+  UPLOAD_BATCH ||--o{ PRODUCT : imports
+  UPLOAD_BATCH ||--o{ PRODUCT_IMAGE : imports
+  PRODUCT ||--o{ INTEGRATION_LOG : syncs
+  PRODUCT_IMAGE ||--o{ INTEGRATION_LOG : syncs
+  PRODUCT { string SKU PK string CATEGORY string DESCRIPTION }
+  PRODUCT_STORE { string SKU FK string STORE int SEQUENCE int STATUS int MAX_STOCK_GRAB int MAX_COUNT_GRAB string WEIGHT_GRAB }
+  PRODUCT_IMAGE { string IMAGE_ID PK string SKU FK string A3P_URL_1 string A3P_URL_2 string A3P_URL_3 string A3P_URL_4 string A3P_URL_5 }
+  UPLOAD_BATCH { string BATCH_ID PK string BATCH_TYPE string UPLOADED_BY datetime UPLOAD_TIME string BATCH_STATUS }
+  INTEGRATION_LOG { string LOG_ID PK string SKU string DATA_TYPE string SYNC_STATUS string ERROR_MESSAGE }</pre></div>
+        <table><thead><tr><th>Entity</th><th>Vai trò</th><th>Thông tin chính</th></tr></thead><tbody>
+          <tr><td>PRODUCT</td><td>Thông tin chung của SKU</td><td>SKU, Category, Description.</td></tr><tr><td>PRODUCT_STORE</td><td>Thuộc tính theo Store</td><td>SKU, Store, Sequence, Status và các thuộc tính GrabMart.</td></tr><tr><td>PRODUCT_IMAGE</td><td>Thông tin ảnh của SKU</td><td>SKU, A3P_URL_1 đến A3P_URL_5.</td></tr><tr><td>UPLOAD_BATCH</td><td>Quản lý lần upload</td><td>Batch ID, Batch Type, người upload, thời gian, trạng thái.</td></tr><tr><td>INTEGRATION_LOG</td><td>Theo dõi đồng bộ</td><td>SKU, Data Type, Sync Status, Error Message.</td></tr>
+        </tbody></table>
+        <div class="callout warn"><strong>Data model cần xác nhận:</strong> Tách PRODUCT và PRODUCT_STORE là đề xuất nếu một SKU có thể thuộc nhiều Store. Cần xác minh Category/Description là dữ liệu chung hay dữ liệu theo Store. Cũng cần xác minh khóa định danh phía GrabMart có phải SKU đơn lẻ hay tổ hợp SKU + Store + Partner.</div>
+        <h3>2.4. Data Mapping – Mapping giữa hai template</h3>
+        <h4>A. Product Information Template</h4>
+        <p>Nguồn: <code>PriceSystem_MenuTemplate.xlsx</code>, sheet <code>Menu</code> và hướng dẫn <code>Note_Grab</code>.</p>
+        <table><thead><tr><th>Field</th><th>Mandatory theo template/hướng dẫn</th><th>Ý nghĩa</th></tr></thead><tbody>
+          <tr><td>CATEGORY</td><td>Yes</td><td>GrabMart Category Code.</td></tr><tr><td>SKU</td><td>Yes</td><td>Product identifier; hướng dẫn format 8 chữ số.</td></tr><tr><td>STORE</td><td>Yes</td><td>Store Code.</td></tr><tr><td>SEQUENCE</td><td>Chưa xác nhận</td><td>Thứ tự hiển thị.</td></tr><tr><td>DESCRIPTION</td><td>Chưa xác nhận</td><td>Mô tả sản phẩm.</td></tr><tr><td>STATUS</td><td>Yes</td><td>Trạng thái sản phẩm: 0, 1 hoặc 2.</td></tr><tr><td>MAX_STOCK_GRAB</td><td>Theo hướng dẫn Grab</td><td>Số lượng tồn kho.</td></tr><tr><td>MAX_COUNT_GRAB</td><td>Theo hướng dẫn Grab</td><td>Giới hạn số lượng sản phẩm mỗi đơn.</td></tr><tr><td>WEIGHT_GRAB</td><td>Theo hướng dẫn Grab</td><td>Khối lượng/dung tích.</td></tr>
+        </tbody></table>
+        <h4>B. Image Information Template</h4>
+        <p>Nguồn: <code>DAM_IMAGE_LINK_IMPORT.xlsx</code>. Cấu trúc được mô tả trong phần phân tích template trước đó gồm SKU và tối đa năm A3P URL.</p>
+        <table><thead><tr><th>Field</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>SKU / SKU Code</td><td>Mã sản phẩm dùng để liên kết.</td></tr><tr><td>Code / Partner (nếu có)</td><td>Mã Partner theo hướng dẫn; cần xác nhận sự không đồng nhất giữa sheet hướng dẫn và sheet upload.</td></tr><tr><td>A3P_URL_1</td><td>Link ảnh chính / ảnh gốc cho menu theo hướng dẫn.</td></tr><tr><td>A3P_URL_2–A3P_URL_5</td><td>Link ảnh phụ.</td></tr></tbody></table>
+        <div class="callout warn"><strong>Template discrepancy:</strong> Phần hướng dẫn Image được đọc trước đó đề cập Partner/Code là bắt buộc, trong khi cấu trúc sheet upload được mô tả chỉ có SKU Code và năm cột A3P URL. Cần đối chiếu lại file template và chốt field chính thức trước khi phát triển.</div>
+        <h4>C. Mapping Logic</h4>
+        <div class="diagram"><pre class="mermaid">flowchart TD
+  A[Product Upload] --> B[Product Repository]
+  B --> C[SKU: 09245051]
+  D[Image Upload] --> E[Image Repository]
+  E --> F[SKU Code: 09245051]
+  C --> G{SKU Matching Service}
+  F --> G
+  G -->|Matched| H[Link Image to Product]
+  G -->|Product Missing| I[Pending Image or Error]
+  G -->|Duplicate| J[Duplicate Handling]
+  H --> K[Product and Image Relationship]</pre></div>
+        <table><thead><tr><th>Product SKU</th><th>Store</th><th>Image SKU</th><th>Mapping outcome</th></tr></thead><tbody><tr><td>09245051</td><td>1001</td><td>09245051</td><td>Matched</td></tr><tr><td>09245052</td><td>1001</td><td>09245052</td><td>Matched</td></tr><tr><td>09245053</td><td>1001</td><td>—</td><td>Product only</td></tr><tr><td>—</td><td>—</td><td>09245054</td><td>Pending / Error</td></tr></tbody></table>
+        <p><strong>Recommendation:</strong> SKU là business key để liên kết hai luồng. Không mặc định SKU luôn là khóa duy nhất của toàn bộ dữ liệu GrabMart; cần xác nhận Store và Partner có tham gia khóa định danh ở hệ thống đích hay không.</p>
+      </section>
+
+      <section class="section" id="s3">
+        <h2>3. Business Requirement Document (BRD)</h2>
+        <h3>3.1. Project Overview</h3>
+        <table><tbody>
+          <tr><th>Item</th><th>Description</th></tr><tr><td>Project Name</td><td>New Product &amp; Item Creation in Batches</td></tr><tr><td>Platform</td><td>GrabMart</td></tr><tr><td>Middleware</td><td>PRICE SYSTEM</td></tr><tr><td>Business Owner / Primary User</td><td>Product Content</td></tr><tr><td>Source System</td><td>Media System</td></tr><tr><td>Target System</td><td>GrabMart</td></tr><tr><td>Main Input</td><td>Product Information Excel</td></tr><tr><td>Secondary Input</td><td>Image Information Excel</td></tr><tr><td>Integration Key</td><td>SKU (subject to uniqueness confirmation)</td></tr><tr><td>Process Type</td><td>Independent Batch Upload</td></tr>
+        </tbody></table>
+        <h4>Business Background</h4><p>Product Content cần tạo mới và cập nhật sản phẩm trên GrabMart với số lượng lớn. Thông tin sản phẩm và hình ảnh được quản lý qua hai template riêng. Người dùng upload hai template qua PRICE SYSTEM; hệ thống cần xử lý độc lập, liên kết bằng SKU và đồng bộ dữ liệu tới GrabMart.</p>
+        <h3>3.2. Business Objectives</h3>
+        <table><thead><tr><th>ID</th><th>Objective</th><th>Expected Benefit</th></tr></thead><tbody>
+          <tr><td>BO-01</td><td>Batch Product Creation</td><td>Tạo nhiều sản phẩm cùng lúc.</td></tr><tr><td>BO-02</td><td>Independent Upload</td><td>Upload Product và Image độc lập.</td></tr><tr><td>BO-03</td><td>Automatic SKU Mapping</td><td>Giảm thao tác mapping thủ công.</td></tr><tr><td>BO-04</td><td>Data Validation</td><td>Hạn chế dữ liệu sai.</td></tr><tr><td>BO-05</td><td>Image Integration</td><td>Liên kết A3P URL với sản phẩm.</td></tr><tr><td>BO-06</td><td>Status Management</td><td>Quản lý trạng thái sản phẩm.</td></tr><tr><td>BO-07</td><td>Error Handling</td><td>Dễ xác định và sửa lỗi.</td></tr><tr><td>BO-08</td><td>Process Tracking</td><td>Theo dõi lịch sử upload và đồng bộ.</td></tr>
+        </tbody></table>
+        <h3>3.3. Stakeholders &amp; Responsibilities</h3>
+        <table><thead><tr><th>Stakeholder</th><th>Responsibility</th></tr></thead><tbody><tr><td>Product Content</td><td>Chuẩn bị template, upload và xử lý lỗi dữ liệu.</td></tr><tr><td>PRICE SYSTEM</td><td>Tiếp nhận, validate, lưu trữ, mapping và xử lý batch.</td></tr><tr><td>Media System</td><td>Quản lý hình ảnh và cung cấp A3P URL.</td></tr><tr><td>GrabMart</td><td>Nhận thông tin sản phẩm và hình ảnh.</td></tr><tr><td>IT / Development</td><td>Phát triển, tích hợp và bảo trì solution.</td></tr><tr><td>Business Owner</td><td>Xác nhận business rules, scope và nghiệm thu.</td></tr></tbody></table>
+        <h3>3.4. Scope Definition</h3>
+        <div class="two-col"><div class="card"><h4><span class="tag green">In Scope</span></h4><ul><li>Upload Product Information.</li><li>Upload Image Information.</li><li>Validate Excel template.</li><li>Validate SKU, Category, Store và Status.</li><li>Validate A3P URL.</li><li>SKU-based mapping.</li><li>Create / Update Product.</li><li>Create / Update Product Image.</li><li>Sync với GrabMart.</li><li>Batch history và Error Report.</li><li>Retry failed records.</li></ul></div><div class="card"><h4><span class="tag amber">Out of Scope – cần xác nhận</span></h4><ul><li>Thiết kế/quản lý hình ảnh gốc trên Media System.</li><li>Chỉnh sửa hình ảnh.</li><li>Tự động tạo A3P URL.</li><li>Quản lý giá bán và khuyến mãi.</li><li>Quản lý tồn kho realtime ngoài phạm vi template.</li><li>Quản lý đơn hàng GrabMart.</li></ul></div></div>
+        <h3>3.5. Functional Requirements</h3>
+        <h4>FR-01 – Product Information Upload</h4><table><thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead><tbody><tr><td>FR-01.01</td><td>User có thể upload Product Excel.</td><td>Must</td></tr><tr><td>FR-01.02</td><td>System nhận diện đúng Product Template.</td><td>Must</td></tr><tr><td>FR-01.03</td><td>System kiểm tra cấu trúc file.</td><td>Must</td></tr><tr><td>FR-01.04</td><td>System kiểm tra mandatory fields.</td><td>Must</td></tr><tr><td>FR-01.05</td><td>System kiểm tra SKU format.</td><td>Must</td></tr><tr><td>FR-01.06</td><td>System kiểm tra Category và Store.</td><td>Must</td></tr><tr><td>FR-01.07</td><td>System kiểm tra Status.</td><td>Must</td></tr><tr><td>FR-01.08</td><td>System tạo Product Batch ID.</td><td>Must</td></tr></tbody></table>
+        <h4>FR-02 – Image Information Upload</h4><table><thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead><tbody><tr><td>FR-02.01</td><td>User có thể upload Image Excel độc lập.</td><td>Must</td></tr><tr><td>FR-02.02</td><td>System nhận diện Image Template.</td><td>Must</td></tr><tr><td>FR-02.03</td><td>System kiểm tra SKU Code.</td><td>Must</td></tr><tr><td>FR-02.04</td><td>System kiểm tra A3P URL format.</td><td>Must</td></tr><tr><td>FR-02.05</td><td>System hỗ trợ tối đa 5 URL/SKU theo template.</td><td>Must</td></tr><tr><td>FR-02.06</td><td>System tạo Image Batch ID riêng.</td><td>Must</td></tr><tr><td>FR-02.07</td><td>System xử lý trường Partner/Code theo quy định được xác nhận.</td><td>Must</td></tr></tbody></table>
+        <h4>FR-03 – Product Validation</h4><ol><li>Kiểm tra SKU có tồn tại và đúng format theo quy định (hướng dẫn template nêu 8 chữ số).</li><li>Kiểm tra CATEGORY có tồn tại trong GrabMart Category Master hay không.</li><li>Kiểm tra STORE có hợp lệ hay không.</li><li>Kiểm tra STATUS thuộc tập giá trị 0, 1, 2.</li><li>Kiểm tra các field GrabMart có đúng format và rule hay không.</li></ol>
+        <h4>FR-04 – Image Validation</h4><ol><li>Kiểm tra SKU Code có tồn tại trong record hay không.</li><li>Kiểm tra A3P URL có đúng định dạng hay không.</li><li>Kiểm tra URL có thể truy cập được nếu hệ thống hỗ trợ.</li><li>Kiểm tra URL trùng lặp trong cùng record/SKU.</li><li>Kiểm tra SKU đã có Product hay chưa.</li><li>Kiểm tra Image đã được mapping với SKU nào chưa.</li></ol>
+        <h4>FR-05 – SKU Mapping <span class="tag green">Core Function</span></h4><table><thead><tr><th>ID</th><th>Requirement</th></tr></thead><tbody><tr><td>FR-05.01</td><td>Hệ thống mapping Product và Image bằng SKU.</td></tr><tr><td>FR-05.02</td><td>Mapping thực hiện được khi hai file upload khác thời điểm.</td></tr><tr><td>FR-05.03</td><td>Hệ thống lưu trạng thái mapping.</td></tr><tr><td>FR-05.04</td><td>Hệ thống nhận diện SKU chưa có Product.</td></tr><tr><td>FR-05.05</td><td>Hệ thống hỗ trợ mapping lại sau khi Product được tạo, nếu pending được chấp thuận.</td></tr><tr><td>FR-05.06</td><td>Hệ thống xử lý duplicate SKU theo rule đã chốt.</td></tr><tr><td>FR-05.07</td><td>Hệ thống cập nhật quan hệ khi Image được thay thế.</td></tr></tbody></table>
+        <h4>FR-06 – GrabMart Integration</h4><table><thead><tr><th>ID</th><th>Requirement</th></tr></thead><tbody><tr><td>FR-06.01</td><td>PRICE SYSTEM gửi Product Data đến GrabMart.</td></tr><tr><td>FR-06.02</td><td>PRICE SYSTEM gửi Image Data đến GrabMart.</td></tr><tr><td>FR-06.03</td><td>Product và Image có thể sync riêng.</td></tr><tr><td>FR-06.04</td><td>Hệ thống nhận response từ GrabMart.</td></tr><tr><td>FR-06.05</td><td>Hệ thống lưu trạng thái sync theo SKU và data type.</td></tr><tr><td>FR-06.06</td><td>Hệ thống hỗ trợ retry khi integration failure.</td></tr><tr><td>FR-06.07</td><td>Retry không tạo dữ liệu trùng lặp.</td></tr></tbody></table>
+        <p class="small">Các yêu cầu tích hợp là yêu cầu solution đề xuất; phương thức API và khả năng hỗ trợ thực tế của GrabMart cần được xác nhận với IT/đối tác.</p>
+        <h4>FR-07 – Batch History &amp; Error Reporting</h4><table><thead><tr><th>ID</th><th>Requirement</th></tr></thead><tbody><tr><td>FR-07.01</td><td>Hiển thị lịch sử Product Batch.</td></tr><tr><td>FR-07.02</td><td>Hiển thị lịch sử Image Batch.</td></tr><tr><td>FR-07.03</td><td>Hiển thị số lượng record thành công.</td></tr><tr><td>FR-07.04</td><td>Hiển thị số lượng record thất bại.</td></tr><tr><td>FR-07.05</td><td>Hiển thị lỗi theo từng SKU/record.</td></tr><tr><td>FR-07.06</td><td>Cho phép tải Error Report.</td></tr><tr><td>FR-07.07</td><td>Cho phép retry record thất bại theo phân quyền và rule.</td></tr><tr><td>FR-07.08</td><td>Lưu người upload và thời gian upload.</td></tr></tbody></table>
+      </section>
+
+      <section class="section" id="s4">
+        <h2>4. Business Rules &amp; Acceptance Criteria</h2>
+        <h3>4.1. Core Business Rules</h3>
+        <table><thead><tr><th>Rule ID</th><th>Business Rule</th><th>Expected Result</th></tr></thead><tbody>
+          <tr><td>BR-01</td><td>Product và Image được upload độc lập.</td><td>Không bắt buộc upload cùng lúc.</td></tr><tr><td>BR-02</td><td>Mỗi lần upload tạo Batch ID riêng.</td><td>Phân biệt Product Batch và Image Batch.</td></tr><tr><td>BR-03</td><td>SKU là khóa liên kết.</td><td>Mapping hai loại dữ liệu.</td></tr><tr><td>BR-04</td><td>Product SKU theo format 8 chữ số theo hướng dẫn template.</td><td>Kiểm tra trước khi xử lý.</td></tr><tr><td>BR-05</td><td>STATUS nhận 0, 1, 2.</td><td>Reject giá trị khác.</td></tr><tr><td>BR-06</td><td>A3P_URL_1 là ảnh gốc cho menu theo hướng dẫn.</td><td>Được xác định là ảnh chính.</td></tr><tr><td>BR-07</td><td>A3P_URL_2–5 là ảnh phụ.</td><td>Lưu theo đúng thứ tự.</td></tr><tr><td>BR-08</td><td>Image upload không được ghi đè Product Data.</td><td>Hai luồng dữ liệu độc lập.</td></tr><tr><td>BR-09</td><td>Product upload không được ghi đè Image Data.</td><td>Hai luồng dữ liệu độc lập.</td></tr><tr><td>BR-10</td><td>Update Image không được làm mất Product Data.</td><td>Giữ nguyên Product và quan hệ.</td></tr><tr><td>BR-11</td><td>Update Product không được làm mất Image Data.</td><td>Giữ nguyên Image và quan hệ.</td></tr><tr><td>BR-12</td><td>Record lỗi phải có error reason.</td><td>User có thể xử lý lại.</td></tr>
+        </tbody></table>
+        <h3>4.2. Acceptance Criteria</h3>
+        <h4>AC-01: Product uploaded before Image</h4><p><strong>Given:</strong> SKU 09245051 đã được upload thành công vào PRICE SYSTEM.<br><strong>When:</strong> Product Content upload Image Template có SKU 09245051.<br><strong>Then:</strong></p><ul><li>PRICE SYSTEM tìm thấy Product.</li><li>Mapping hình ảnh với SKU.</li><li>Lưu danh sách A3P URL.</li><li>Thực hiện image sync theo quy trình tích hợp.</li><li>Trả kết quả xử lý Image Batch.</li></ul>
+        <h4>AC-02: Image uploaded before Product</h4><p><strong>Given:</strong> SKU 09245051 chưa tồn tại trong Product Repository.<br><strong>When:</strong> Product Content upload Image Template có SKU 09245051.<br><strong>Then:</strong></p><ul><li>Hệ thống nhận diện SKU chưa tồn tại.</li><li>Nếu pending được hỗ trợ: lưu Image Data ở trạng thái Pending Mapping.</li><li>Khi Product được tạo sau đó: hệ thống mapping lại.</li><li>Nếu pending không được hỗ trợ: trả lỗi để Product Content xử lý.</li></ul>
+        <h4>AC-03: Product and Image uploaded independently</h4><p><strong>Given:</strong> Product Batch và Image Batch có hai Batch ID khác nhau.<br><strong>When:</strong> Cả hai batch đều được xử lý.<br><strong>Then:</strong></p><ul><li>PRICE SYSTEM không yêu cầu hai Batch ID giống nhau.</li><li>Mapping được thực hiện bằng SKU.</li><li>Kết quả mỗi batch được theo dõi độc lập.</li></ul>
+        <h4>AC-04: Update Image</h4><p><strong>Given:</strong> SKU đã có hình ảnh trên GrabMart.<br><strong>When:</strong> Product Content upload Image Template mới cho SKU đó.<br><strong>Then:</strong></p><ul><li>Hệ thống xác định Image Data cần update.</li><li>Xử lý Replace hoặc Append theo quy tắc được business xác nhận.</li><li>Không làm thay đổi Product Information.</li><li>Ghi nhận lịch sử thay đổi.</li></ul>
+        <h4>AC-05: Update Product</h4><p><strong>Given:</strong> SKU đã tồn tại trên GrabMart.<br><strong>When:</strong> Product Content upload Product Template mới.<br><strong>Then:</strong></p><ul><li>Hệ thống thực hiện update theo rule.</li><li>Không tạo Product trùng lặp.</li><li>Không làm mất Image Data hiện tại.</li><li>Ghi nhận kết quả sync.</li></ul>
+        <h4>AC-06: Partial Success</h4><p><strong>Given:</strong> Batch có 100 SKU, trong đó 95 SKU hợp lệ và 5 SKU lỗi.<br><strong>When:</strong> PRICE SYSTEM validate và xử lý batch.<br><strong>Then:</strong></p><ul><li>95 SKU được phép xử lý theo rule.</li><li>5 SKU được ghi nhận lỗi.</li><li>Error Report hiển thị chi tiết 5 SKU.</li><li>User có thể sửa và upload lại.</li></ul>
+      </section>
+
+      <section class="section" id="s5">
+        <h2>5. System Status &amp; Monitoring</h2>
+        <h3>5.1. Batch Status</h3>
+        <p>Mỗi luồng upload có trạng thái riêng; Product Batch Status không phụ thuộc Image Batch Status.</p>
+        <table><thead><tr><th>Status</th><th>Product Batch</th><th>Image Batch</th></tr></thead><tbody>
+          <tr><td>Uploaded</td><td>Đã nhận Product file.</td><td>Đã nhận Image file.</td></tr><tr><td>Validating</td><td>Đang kiểm tra Product.</td><td>Đang kiểm tra Image.</td></tr><tr><td>Validation Failed</td><td>Product data có lỗi.</td><td>Image data có lỗi.</td></tr><tr><td>Ready</td><td>Product hợp lệ, sẵn sàng xử lý.</td><td>Image hợp lệ, sẵn sàng xử lý.</td></tr><tr><td>Processing</td><td>Đang xử lý Product.</td><td>Đang xử lý Image.</td></tr><tr><td>Completed</td><td>Toàn bộ record trong batch xử lý thành công.</td><td>Toàn bộ record trong batch xử lý thành công.</td></tr><tr><td>Partially Completed</td><td>Một phần SKU thành công.</td><td>Một phần SKU thành công.</td></tr><tr><td>Failed</td><td>Batch xử lý thất bại.</td><td>Batch xử lý thất bại.</td></tr></tbody></table>
+        <h3>5.2. Product &amp; Image Mapping Status</h3>
+        <table><thead><tr><th>Mapping Status</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>Not Linked</td><td>Chưa có dữ liệu liên kết.</td></tr><tr><td>Product Only</td><td>Có Product, chưa có Image.</td></tr><tr><td>Image Pending</td><td>Có Image, chưa có Product hoặc chưa mapping được.</td></tr><tr><td>Matched</td><td>Product và Image đã liên kết.</td></tr><tr><td>Image Updated</td><td>Hình ảnh vừa được cập nhật.</td></tr><tr><td>Mapping Error</td><td>Mapping thất bại.</td></tr></tbody></table>
+        <h3>5.3. Dashboard đề xuất</h3>
+        <div class="two-col"><div class="card"><h4>Batch Overview</h4><table><tbody><tr><td>Total Product Batch</td><td><strong>24</strong></td></tr><tr><td>Total Image Batch</td><td><strong>18</strong></td></tr><tr><td>Successful SKU</td><td><strong>1,250</strong></td></tr><tr><td>Failed SKU</td><td><strong>15</strong></td></tr></tbody></table></div><div class="card"><h4>Recent Batch History</h4><table><thead><tr><th>Batch ID</th><th>Type</th><th>Records</th><th>Status</th></tr></thead><tbody><tr><td>PB-001</td><td>Product</td><td>500</td><td><span class="tag green">Completed</span></td></tr><tr><td>IB-001</td><td>Image</td><td>300</td><td><span class="tag green">Completed</span></td></tr><tr><td>PB-002</td><td>Product</td><td>200</td><td><span class="tag amber">Partial</span></td></tr><tr><td>IB-002</td><td>Image</td><td>200</td><td><span class="tag">Processing</span></td></tr></tbody></table></div></div>
+        <p class="small">Các số liệu trên chỉ là mock data minh họa giao diện monitoring, không phải số liệu production.</p>
+      </section>
+
+      <section class="section" id="s6">
+        <h2>6. Non-Functional Requirements (NFR)</h2>
+        <table><thead><tr><th>ID</th><th>Requirement</th><th>Description</th></tr></thead><tbody>
+          <tr><td>NFR-01</td><td>Performance</td><td>Xử lý batch với số lượng SKU lớn; cần xác định ngưỡng và thời gian xử lý mục tiêu.</td></tr><tr><td>NFR-02</td><td>Scalability</td><td>Có thể mở rộng khi số lượng upload và record tăng.</td></tr><tr><td>NFR-03</td><td>Data Integrity</td><td>Không mất dữ liệu khi Product và Image upload khác thời điểm.</td></tr><tr><td>NFR-04</td><td>Reliability</td><td>Có khả năng retry khi tích hợp thất bại.</td></tr><tr><td>NFR-05</td><td>Idempotency</td><td>Retry không tạo dữ liệu trùng lặp.</td></tr><tr><td>NFR-06</td><td>Security</td><td>Phân quyền người upload và người thực hiện retry.</td></tr><tr><td>NFR-07</td><td>Audit Trail</td><td>Lưu lịch sử upload, thay đổi và xử lý.</td></tr><tr><td>NFR-08</td><td>Monitoring</td><td>Theo dõi trạng thái theo batch, SKU và data type.</td></tr><tr><td>NFR-09</td><td>Error Handling</td><td>Thông báo lỗi rõ ràng, có thể hành động.</td></tr><tr><td>NFR-10</td><td>Data Retention</td><td>Có chính sách lưu trữ file, batch và log.</td></tr>
+        </tbody></table>
+        <div class="callout"><strong>Thông số cần chốt:</strong> thời gian xử lý 1.000 SKU, dung lượng file tối đa, số batch đồng thời, số lần retry, timeout tích hợp và thời gian lưu log.</div>
+      </section>
+
+      <section class="section" id="s7">
+        <h2>7. Risk &amp; Open Questions</h2>
+        <h3>7.1. Các quyết định kiến trúc quan trọng</h3>
+        <table><thead><tr><th>Decision</th><th>Vấn đề</th><th>Đề xuất</th><th>Impact</th></tr></thead><tbody>
+          <tr><td>01 – SKU Mapping</td><td>SKU có unique toàn bộ Store không, hay cần SKU + Store + Partner?</td><td>Dùng SKU làm business key theo yêu cầu hiện tại; xác minh uniqueness phía hệ thống đích.</td><td><span class="tag red">High</span></td></tr>
+          <tr><td>02 – Pending Image</td><td>Image upload trước Product được xử lý thế nào?</td><td>Cho phép lưu Pending Image và tự động mapping khi Product được tạo, nếu business chấp thuận.</td><td><span class="tag red">High</span></td></tr>
+          <tr><td>03 – Image Update</td><td>Upload ảnh mới sẽ Replace hay Append?</td><td>Xác định template là danh sách ảnh đầy đủ để Replace hay danh sách ảnh bổ sung.</td><td><span class="tag red">High</span></td></tr>
+          <tr><td>04 – Product Status</td><td>Status = 2 xóa Product khỏi menu hay xóa dữ liệu liên quan?</td><td>Giữ lịch sử Product/Image trong PRICE SYSTEM; xử lý trạng thái ở hệ thống đích theo rule.</td><td><span class="tag amber">Medium</span></td></tr>
+          <tr><td>05 – Sync Strategy</td><td>Product và Image có sync độc lập sang GrabMart không?</td><td>Đề xuất hai integration queue độc lập, mỗi queue có kết quả riêng.</td><td><span class="tag red">High</span></td></tr>
+        </tbody></table>
+        <h3>7.2. Open Questions cần trả lời</h3>
+        <table><thead><tr><th>ID</th><th>Question</th><th>Team xác nhận</th></tr></thead><tbody>
+          <tr><td>Q01</td><td>SKU có unique trên toàn bộ Store không?</td><td>Business / IT</td></tr><tr><td>Q02</td><td>Image upload trước Product có được chấp nhận không?</td><td>Business</td></tr><tr><td>Q03</td><td>Image có bắt buộc khi tạo Product không?</td><td>Business / GrabMart</td></tr><tr><td>Q04</td><td>Partner/Code có bắt buộc trong Image Template không?</td><td>Business / IT</td></tr><tr><td>Q05</td><td>A3P URL có thời hạn hoặc có thể thay đổi không?</td><td>Media System</td></tr><tr><td>Q06</td><td>Image update là Replace hay Append?</td><td>Business / GrabMart</td></tr><tr><td>Q07</td><td>Product Status = 2 có xóa Image không?</td><td>Business / GrabMart</td></tr><tr><td>Q08</td><td>GrabMart có API riêng cho Product và Image không?</td><td>IT</td></tr><tr><td>Q09</td><td>Có giới hạn SKU mỗi batch không?</td><td>IT</td></tr><tr><td>Q10</td><td>Có thể retry từng SKU không?</td><td>IT</td></tr><tr><td>Q11</td><td>Một Product có thể thuộc nhiều Store không?</td><td>Business</td></tr><tr><td>Q12</td><td>Có cần kiểm tra Product đã tồn tại trên GrabMart trước khi Create không?</td><td>IT</td></tr>
+        </tbody></table>
+      </section>
+
+      <section class="section" id="s8">
+        <h2>8. Final Solution &amp; Roadmap</h2>
+        <h3>8.1. Final Target Operating Model</h3>
+        <div class="diagram"><pre class="mermaid">flowchart TB
+  subgraph WF["INDEPENDENT WORKFLOWS"]
+    P[Product Workflow<br/>Upload → Validate → Create/Update → Sync]
+    I[Image Workflow<br/>Media → Upload → Validate → Mapping → Sync]
+  end
+  P --> PS[PRICE SYSTEM<br/>Central SKU Mapping Layer]
+  I --> PS
+  PS --> R[(Product Repository)]
+  PS --> S[(Image Repository)]
+  PS --> M[Mapping + Batch Management]
+  R --> G[GrabMart Synchronization]
+  S --> G
+  M --> G
+  G --> GM[GrabMart]</pre></div>
+        <h3>8.2. Key Design Principles</h3>
+        <ol><li><strong>Independent Upload:</strong> Product và Image được upload riêng.</li><li><strong>Independent Batch Tracking:</strong> Mỗi lần upload có Batch ID riêng và trạng thái riêng.</li><li><strong>Centralized SKU Mapping:</strong> PRICE SYSTEM quản lý quan hệ giữa Product và Image bằng SKU.</li><li><strong>Independent Product / Image Update:</strong> Update một loại dữ liệu không làm mất loại dữ liệu còn lại.</li><li><strong>Record-level Error Handling:</strong> Lỗi được theo dõi theo từng record/SKU.</li><li><strong>Safe Retry:</strong> Retry phải có cơ chế chống tạo dữ liệu trùng.</li></ol>
+        <h3>8.3. Roadmap triển khai đề xuất</h3>
+        <table><thead><tr><th>Phase</th><th>Deliverables</th></tr></thead><tbody><tr><td>Phase 1 – Requirement</td><td>Xác nhận Business Rules, Open Questions, scope và acceptance criteria.</td></tr><tr><td>Phase 2 – Solution Design</td><td>BPMN, Architecture, Data Model, Data Mapping và API Mapping.</td></tr><tr><td>Phase 3 – Development</td><td>Product Upload và Image Upload độc lập; validation và batch management.</td></tr><tr><td>Phase 4 – Integration</td><td>SKU Mapping, Product/Image synchronization với GrabMart.</td></tr><tr><td>Phase 5 – Testing</td><td>SIT, UAT, partial success, error handling, retry và reconciliation.</td></tr><tr><td>Phase 6 – Go Live</td><td>Production deployment, monitoring, vận hành và hỗ trợ sau triển khai.</td></tr></tbody></table>
+        <h3>8.4. Project Documentation cần có</h3>
+        <table><thead><tr><th>Document</th><th>Mục đích</th></tr></thead><tbody><tr><td>BRD</td><td>Business requirements và business objectives.</td></tr><tr><td>BPMN</td><td>Business process flow và trách nhiệm từng bên.</td></tr><tr><td>System Architecture</td><td>System interaction và logical components.</td></tr><tr><td>Data Dictionary</td><td>Định nghĩa field, datatype, mandatory và validation.</td></tr><tr><td>Data Mapping</td><td>Mapping Excel → PRICE SYSTEM → GrabMart.</td></tr><tr><td>FSD</td><td>Functional specification chi tiết.</td></tr><tr><td>API Specification</td><td>Integration contract, request/response và error codes.</td></tr><tr><td>SIT Test Cases</td><td>Kiểm thử tích hợp hệ thống.</td></tr><tr><td>UAT Test Cases</td><td>Business acceptance testing.</td></tr><tr><td>Error Handling Matrix</td><td>Phân loại lỗi, cách xử lý và retry.</td></tr></tbody></table>
+        <div class="callout good"><strong>BA conclusion:</strong> Không nên xem đây chỉ là tính năng Excel Upload. Đây là quy trình Batch Product &amp; Image Lifecycle Management. Giá trị cốt lõi của solution là quản lý hai luồng dữ liệu độc lập nhưng có quan hệ với nhau, thông qua SKU Mapping Layer tập trung trong PRICE SYSTEM.</div>
+      </section>
+      <div class="footer">BRD – New Product &amp; Item Creation in Batches for GrabMart · Draft for Business &amp; IT Review</div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
